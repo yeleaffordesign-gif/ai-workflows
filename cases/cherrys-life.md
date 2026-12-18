@@ -19,7 +19,7 @@
 
 重启后彻底改写了协作秩序，每一条改动都直接对应解决一个真实痛点：
 
-1. **主动视觉降噪 + 对话脑编译**：先和 Gemini 聊透核心需求，**明确指令将所有样式尽量弱化、简化**，让自己只盯功能逻辑不被颜值分心；由 Gemini 整理出清晰、无歧义的初始 Prompt 后，再交给 AI Studio 重开干净的新 App。
+1. **主动视觉降噪 + 对话 AI 整理需求**：先和 Gemini 聊透核心需求，**明确指令将所有样式尽量弱化、简化**，让自己只盯功能逻辑不被颜值分心；由 Gemini 整理出清晰、无歧义的初始 Prompt 后，再交给 AI Studio 重开干净的新 App。
 2. **先验地基冒烟，再长业务血肉**：干净底座搭完后不急于堆页面，先逐项核验运行环境、安装成功率与账号安全，确认地基稳妥后再启动业务模块开发。
 3. **回归纸笔手绘，防“数字工具排版分心”**：在有了产品体感和提纲后，刻意离开电脑与 iPad，用最原始的**纸笔手绘手写**逐模块梳理结构与交互——因为在数字设备上容易下意识去“把文档排漂亮”，反而抢走思考逻辑的专注力；纸笔天然剥夺了排版负担，把精力 100% 留给模块拆解，梳理完再逐块喂给 Gemini 编译成精确的轮次 Prompt。
 4. **Prompt 末尾强挂 AI 自检自修**：每一轮让 AI Studio 写新功能或改代码时，均让 Gemini 在 Prompt 末尾附加自检要求——写完先自己查一遍、发现问题自己修掉再交卷，把人工复测踩低级 Bug 的成本降到最低。
@@ -34,5 +34,5 @@
 
 这次项目最终沉淀为本仓库的第二条完整方法论主线：
 * [`workflows/02-vibe-coding-mvp.md`](../workflows/02-vibe-coding-mvp.md)（6 阶段 Vibe Coding 流程与单向门架构）
-* [`skills/vibe-coding-rules.md`](../skills/vibe-coding-rules.md)（视觉降噪、双脑编译与 4 项自检自修尾缀）
+* [`skills/vibe-coding-rules.md`](../skills/vibe-coding-rules.md)（视觉降噪、对话 AI 与搭建 AI 分工、4 项自检自修尾缀）
 * [`evaluations/vibe-coding-gates.md`](../evaluations/vibe-coding-gates.md)（4 组验收门禁与 3 条真实翻车样本）
