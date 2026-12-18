@@ -23,8 +23,8 @@ flowchart TB
 
     subgraph P2["阶段 2 · Primitive 原子提取（多源分流 · 只扫描不归一）"]
         direction LR
-        I1["2.1 结构化输入（DSL / 源码）<br/>精确解析 + 去重贴阶"]
-        I2["2.2 视觉图片输入<br/>拆原子逐类扫描（Color / Typo / Shadow）"]
+        I1["2.1 结构化输入（页面 DSL / 源码 / Figma MCP）<br/>精确解析字面值 + 去重贴阶（精度最高 · 首选）"]
+        I2["2.2 视觉图片输入（兜底）<br/>无源文件时拆原子逐类扫描（Color / Typo / Shadow）"]
         I3["2.3 品牌色阶生成<br/>算法生成统一色阶子树"]
     end
 
@@ -52,6 +52,12 @@ flowchart TB
 
     P1 --> P2 --> H1 --> P3 --> P4 --> P5
 ```
+
+## 阶段 2 输入源选择优先级（按精度从高到低）
+
+1. **页面 DSL / 样式源码（首选）**：精确解析源码字面量，走 [`02.1`](../templates/ds-bootstrap/02.1-extract-primitive-from-dsl.md)。
+2. **Figma 链接 / Figma MCP（次选）**：直接读取画板节点属性，同样适用 [`02.1`](../templates/ds-bootstrap/02.1-extract-primitive-from-dsl.md) 的防脑补与核对表规则。
+3. **视觉截图（兜底）**：无插件或无源文件时使用，走 [`02.2`](../templates/ds-bootstrap/02.2-extract-primitive-from-image.md) 拆原子逐类扫描。
 
 ## 分阶段人机分工与模板映射
 
