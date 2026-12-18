@@ -2,7 +2,7 @@
 
 个人 AI 协作资产库（Playbook）——沉淀可复用的设计工程工作流、人机协作边界规则、标准交接模板与质量验收门禁。
 
-本仓库是一层**纯指令与知识层（Instruction & Knowledge Layer）**，不绑定特定前端框架、构建运行时或单一 AI 工具。所有内容以纯 Markdown 组织，既作为个人日常开发时喂给 Coding Agent 的上下文约束，也作为设计工程方法论的演进记录。
+本仓库是纯粹的**指令与知识层（Instruction & Knowledge Layer）**，不绑定特定前端框架、构建运行时或单一 AI 工具。所有内容以纯 Markdown 组织，既作为个人日常开发时喂给 Coding Agent 的上下文约束，也作为设计工程方法论的演进记录。
 
 ## 沉淀原则
 
@@ -19,7 +19,7 @@ AI 工具与模型迭代极快，具体软件的按钮操作和“绕弯子提�
 | :--- | :--- | :--- | :--- |
 | `workflows/` | 端到端协作链路与人机分工 | [`01-ds-to-code.md`](./workflows/01-ds-to-code.md)<br/>[`02-vibe-coding-mvp.md`](./workflows/02-vibe-coding-mvp.md) | — |
 | `skills/` | 可直接喂给 AI 的通用规则与约束 | [`ds-human-ai-boundaries.md`](./skills/ds-human-ai-boundaries.md)<br/>[`vibe-coding-rules.md`](./skills/vibe-coding-rules.md) | `ds-layout-antipatterns.md`（Planned） |
-| `templates/` | 标准化的阶段交接 Prompt 模板 | [`ds-bootstrap/`](./templates/ds-bootstrap/INDEX.md)（9 份冷启动模板） | `05-consumer-onboarding.md`（Planned） |
+| `templates/` | 标准化的阶段交接 Prompt 模板 | [`ds-bootstrap/`](./templates/ds-bootstrap/INDEX.md)（8 份冷启动模板 + `INDEX.md` 索引说明） | `05-consumer-onboarding.md`（Planned） |
 | `cases/` | 脱敏后的生产架构与实战复盘 | [`enterprise-ds-repo.md`](./cases/enterprise-ds-repo.md)<br/>[`cherrys-life.md`](./cases/cherrys-life.md) | — |
 | `evaluations/` | 二元验收门禁与质量基准清单 | [`ds-pipeline-gates.md`](./evaluations/ds-pipeline-gates.md)<br/>[`vibe-coding-gates.md`](./evaluations/vibe-coding-gates.md) | — |
 

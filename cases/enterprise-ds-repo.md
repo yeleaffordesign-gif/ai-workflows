@@ -40,6 +40,8 @@ workspace-ds/
     └── styles.css            # 预览页样式（仅消费 semantic tokens）
 ```
 
+> 说明：本生产案例将构建脚本 `build.mjs` 放在 `build/` 顶层，其子目录 `css/`、`js/`、`json/`、`components/` 为只读编译产物；冷启动模板则建议将脚本与只读产物目录分离。
+
 ## 3. Token 分层与命名约定
 
 ```text
@@ -87,7 +89,7 @@ import 'workspace-ds/components/css'; // 组件运行时样式
 import { Brand, NavItem, Panel, ProjectPicker, SideMenu } from 'workspace-ds/components';
 
 <SideMenu brand={<Brand />} main={<Panel padding="lg">内容</Panel>}>
-  <ProjectPicker options={[/* ... */]} />
+  <ProjectPicker options={[{ value: 'a', label: '项目 A' }]} />
   <ul>
     <NavItem selected>上下文</NavItem>
   </ul>
