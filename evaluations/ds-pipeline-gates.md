@@ -1,51 +1,49 @@
-# Evaluation · DS 管线闸门清单
+# Evaluation · Design System 管线质量验收门禁
 
-[workflows/01-ds-to-code.md](../workflows/01-ds-to-code.md) 每一步的验收标准。**任一项不过，不进入下一步。**
+本清单用于对 AI 参与的 Design System 冷启动与编译交付做**二元验收（Pass / Fail）**。它不绑定特定模型或工具——更换任何新模型或新 IDE 时，均可直接用这 5 组门禁测试其真实工程可靠性。
 
-## 通用闸门（所有写文件步骤）
+---
 
-- [ ] AI 只改了本步白名单内的文件
-- [ ] 目标文件已有内容时，先给了 diff，没有盲覆盖
-- [ ] 未 commit，等人确认后再提交
-- [ ] 问题以清单形式报告，AI 未自行修补
+## Gate 1：结构与边界门禁（立骨 & 日常提交）
 
-## 01 · Repo 骨架
+- [ ] **目录隔离**：`design-system/` 与产品 `src/` 平级独立存在，未修改、移动或删除任何产品侧源码与根构建配置。
+- [ ] **单向依赖**：全文检索 `design-system/`，零反向 `import` 产品侧组件、常量或工具函数。
+- [ ] **DTCG 嵌套规范**：所有 Token JSON 均为合法嵌套对象（如 `color.gray.100`），无扁平连字符键，无非法 JSON 语法。
+- [ ] **元数据零污染**：JSON 文件中仅含规范字段（`$value` / `$type` / `$description`），未混入「候选用途」「命名参照」「OCR 原值」等审计列。
+- [ ] **无硬编码样式**：组件源码与预览页样式中无散落的硬编码 `hex` 或裸 `px`，全部消费 `var(--*)` Semantic 变量。
 
-- [ ] 所有内容位于仓库根 `design-system/`，与 `src/` 平级
-- [ ] token 文件只有 `tokens/primitive/primitive.json` 与 `tokens/semantic/semantic.json`
-- [ ] 每个 JSON 为合法 DTCG 空结构（仅 `$description`，无示例值）
-- [ ] README 写清真源 → 导出 → 编译 → 消费的三级边界
-- [ ] 产品文件零改动；DS 未接入产品构建
+## Gate 2：提取与入库保真门禁（防静默失真）
 
-## 02.x · 抽 primitive
+- [ ] **无私自归一**：相近字面值（如 `#f5f5f5` vs `#f4f4f4`、`15px` vs `16px`）均独立保留，未出现未经确认的合并。
+- [ ] **缺口显式暴露**：未解析的间接引用、截图模糊项均清晰标注「未解析 / 未读准」，未发现 AI 自行脑补的伪造值。
+- [ ] **扫描覆盖透明**：结构化提取交付了【扫描覆盖】范围说明，可核对是否遗漏整块文件或选择器。
+- [ ] **零断链且无降级绕过**：`semantic.json` 中每一条 `{...}` 引用均在 `primitive.json` 中逐层命中同名节点；不存在把断链偷偷改为字面值或私自新增 Primitive 的行为。
+- [ ] **覆盖留痕**：对已有 Token 文件更新前输出了完整 Diff，并经人工确认后才执行 `git commit`。
 
-- [ ] JSON 为嵌套分组，无扁平键 / 连字符键
-- [ ] 只做了完全相同值的去重，相近值各占一阶
-- [ ] 未出现 semantic 名
-- [ ] 无归属类（shadow / opacity）只在表里，未落库
-- [ ] 「候选用途」「命名示例参照」未混入 JSON
-- [ ] 结构化输入附了【扫描覆盖】
-- [ ] 02.3 校验：500 阶等于品牌主色；色阶范式与 02.1 一致
+## Gate 3：编译管线双证据门禁（确定性核心）
 
-## 03.x · 落 JSON
+配置完 Style Dictionary 后，必须用最小测试样例现场跑通**正向 + 反向双证据**，验收后清理测试样例恢复仓库干净：
 
-- [ ] 内容与定稿表 / 导出逐格（逐字节）一致
-- [ ] semantic `$value` 全部为 `{a.b.c}` 别名，无字面值
-- [ ] 断链清单已给出，且无 AI 自造 primitive
-- [ ] 03.2：落位映射表已确认；导出布局不符时已停下
+| 证据项 | 测试构造 | 必须满足的 Pass 标准 | 常见 Fail 信号 |
+| :--- | :--- | :--- | :--- |
+| **证据 A（正向：保留引用）** | 造 2–3 个 Primitive + 引用它们的 Semantic，执行 `npm run build:tokens` | 生成的 CSS 中 Primitive 输出字面值，Semantic 输出 `var(--color-gray-100)` 引用（`outputReferences` 生效），且路径转为 kebab-case | Semantic 被拍平编译成了 `#f5f5f5`，导致两层架构失效 |
+| **证据 B（反向：响亮报错）** | 故意写入一条指向不存在节点的断链别名，重新执行构建 | 构建**立即中断并抛错**，错误信息明确点出坏掉的引用路径 | 构建静默成功，或在 CSS 中输出空的 `var()` / 原样字符串 |
 
-## 04.0 · 编译管线
+附加检查：
+- [ ] **Token Studio 预处理器已显式启用**，并为 `shadow` / `typography` 等复合值预留展开能力。
+- [ ] **多端产物对齐**：若产品侧需对接 Antd 等 JS-in-CSS 方案，同步产出 `build/tokens.js`（以及生产级仓库的 `tokens.d.ts`）。
+- [ ] **类型与视觉双检**（生产仓库）：`npm run typecheck`（`tsc --noEmit`）零报错；`examples/index.html` 预览页与设计稿逐项对齐。
+- [ ] **AI 已退场**：构建仅靠单一 `npm run build:tokens` 命令即可确定性复现，无运行时 AI 依赖。
 
-- [ ] 证据 A：primitive 出字面值，semantic 出 `var(--…)` 引用
-- [ ] 证据 B：断链别名使构建报错中断并点名
-- [ ] 命名为 kebab：`color.gray.100` → `--color-gray-100`
-- [ ] 启用了 tokens-studio 预处理器，预留复合值展开
-- [ ] `npm run build:tokens` 一条命令可跑；验证样例已清理
-- [ ] （可选）启用 js/esm 平台时，`build/tokens.js` 正常产出
+## Gate 4：第三方组件库主题适配门禁（以 Antd v5 为例）
 
-## 04.1 · antd 主题
+- [ ] **API 时效核对**：配置写法与当前锁定的 `antd` 主版本 `ConfigProvider` API 一致，未混用旧版本写法。
+- [ ] **只映 Seed / 全局 Token**：通过少量 Seed / 全局 Token 让组件库算法自动级联，未暴力枚举映射数百个衍生 Token。
+- [ ] **例外可追溯**：仅在级联效果确实不符时使用 `components` 块点对点覆盖，且每条覆盖在核对表中写明了“为何要修”。
+- [ ] **单一事实源引用**：每个映射值均 `import` 自 `build/tokens.js` 中的真实 Semantic 导出，零硬编码字面值、零直接引用 Primitive。
+- [ ] **双向缺口审计完整**：交付了「组件库有、DS 无对应」与「DS 有、组件库未用上」两张清单，供设计师补齐或确认非漏映。
 
-- [ ] 只映 seed / 全局 token；components 例外均注明理由
-- [ ] 所有值 import 自 `build/tokens.js`，无写死字面量
-- [ ] 附「antd 有、DS 无对应」「DS 有、antd 没用上」两个清单
-- [ ] 适配层文件位于产品侧，未改动 DS 目录与 `build/`
+## Gate 5：版本发布与对外公开门禁
+
+- [ ] **SemVer 契约一致**：新增 Semantic 走 `minor`；改 Primitive 取值走 `major`；重命名/删除 Semantic 走 `major` + 废弃期并在 changelog 写明迁移路径。
+- [ ] **脱敏扫描清零（公开仓库专用）**：发布至公开仓库前，全文检索确认零残留内部域名、私密笔记链接、内部项目代称、专有前缀与员工个人信息。

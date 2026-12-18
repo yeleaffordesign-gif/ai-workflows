@@ -1,37 +1,29 @@
 # ai-workflows
 
-纯 Markdown 的 AI 协作资产仓库：沉淀「人 × AI」可复用的工作流、技能、Prompt 模板、真实案例与评估闸门。
+个人 AI 协作资产库（Playbook）——沉淀可复用的设计工程工作流、人机协作边界规则、标准交接模板与质量验收门禁。
 
-> 本仓库**不包含**任何前端框架、运行时或依赖，所有内容都是 Markdown，可直接阅读、复制、粘贴给 AI 使用。
+本仓库是一层**纯指令与知识层（Instruction & Knowledge Layer）**，不绑定特定前端框架、构建运行时或单一 AI 工具。所有内容以纯 Markdown 组织，既作为个人日常开发时喂给 Coding Agent 的上下文约束，也作为设计工程方法论的演进记录。
 
-## 目录结构
+## 沉淀原则
 
-| 目录 | 放什么 | 粒度 |
-| --- | --- | --- |
-| [workflows/](./workflows/) | 端到端流程：从起点到交付的步骤编排 | 一条完整链路 |
-| [skills/](./skills/) | 可迁移的方法论 / 判断原则 / 反模式 | 一个能力点 |
-| [templates/](./templates/) | 直接交给 AI 执行的 Prompt 模板 | 一个可执行步骤 |
-| [cases/](./cases/) | 真实项目中的落地记录与复盘 | 一个项目 |
-| [evaluations/](./evaluations/) | 质量闸门、验收清单、评估标准 | 一个检查点 |
+AI 工具与模型迭代极快，具体软件的按钮操作和“绕弯子提示词”属于快衰变资产；本仓库刻意只沉淀**慢衰变层**：
 
-## 当前内容
+1. **人机权责切分**：明确哪些步骤交给 AI 扫描、搬运与装配，哪些判断权（归一、语义命名、异常取舍）必须留在人手里。
+2. **契约与闸门先于生成**：每条流程自带可验证的通过/失败标准、防幻觉约束与人工复核点，不盲信一次性输出。
+3. **用 AI 建确定性，建完 AI 退出**：优先用 AI 一次性搭建可重复执行的确定性管线，而不是把高频构建做成依赖 AI 的黑盒。
+4. **随时做减法**：只收录在真实项目中反复生效的规则；当模型能力进化、某条约束不再必要时，直接删减。
 
-- **Workflows**
-  - [01-ds-to-code.md](./workflows/01-ds-to-code.md) — 设计系统：Figma → token → 代码
-  - [02-vibe-coding-mvp.md](./workflows/02-vibe-coding-mvp.md) — TODO
-- **Skills**
-  - [ds-human-ai-boundaries.md](./skills/ds-human-ai-boundaries.md) — DS 流程中的人机分工边界
-  - [ds-layout-antipatterns.md](./skills/ds-layout-antipatterns.md) — TODO
-- **Templates**
-  - [ds-bootstrap/](./templates/ds-bootstrap/INDEX.md) — DS 起步 Prompt 模板集（01 → 04.1）
-- **Cases**
-  - [enterprise-ds-repo.md](./cases/enterprise-ds-repo.md) — 在企业活仓库中落地 DS
-  - [cherrys-life.md](./cases/cherrys-life.md) — TODO
-- **Evaluations**
-  - [ds-pipeline-gates.md](./evaluations/ds-pipeline-gates.md) — DS 管线各阶段闸门清单
+## 仓库目录
 
-## 约定
+| 目录 | 定位 | 当前已收录（DS 线 v0.1） | 规划补充 |
+| :--- | :--- | :--- | :--- |
+| `workflows/` | 端到端协作链路与人机分工 | [`01-ds-to-code.md`](./workflows/01-ds-to-code.md) | `02-vibe-coding-mvp.md` |
+| `skills/` | 可直接喂给 AI 的通用规则与约束 | [`ds-human-ai-boundaries.md`](./skills/ds-human-ai-boundaries.md) | `ds-layout-antipatterns.md` |
+| `templates/` | 标准化的阶段交接 Prompt 模板 | [`ds-bootstrap/`](./templates/ds-bootstrap/INDEX.md)（9 份冷启动模板） | `05-consumer-onboarding.md` |
+| `cases/` | 脱敏后的生产架构与实战复盘 | [`enterprise-ds-repo.md`](./cases/enterprise-ds-repo.md) | `cherrys-life.md` |
+| `evaluations/` | 二元验收门禁与质量基准清单 | [`ds-pipeline-gates.md`](./evaluations/ds-pipeline-gates.md) | Vibe Coding 视觉与边界门禁 |
 
-- 文件名用小写英文 + 连字符；模板按流水线序号前缀（如 `02.1-`）。
-- 不提交任何私有链接（内部文档页、内网地址等）与密钥。
-- 带 `TODO` 的文件是占位，内容待补。
+## 使用方式
+
+* **给 AI 用**：在开启设计系统搭建或界面开发任务前，将 `skills/` 下对应规则文件加入 Agent 上下文，按阶段调用 `templates/` 中的交接模板。
+* **给人用**：通过 `workflows/` 快速对齐端到端真源流向，在关键节点用 `evaluations/` 逐项过门禁后再 `git commit`。
