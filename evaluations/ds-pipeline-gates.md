@@ -1,6 +1,6 @@
 # Evaluation · Design System 管线质量验收门禁
 
-本清单用于对 AI 参与的 Design System 冷启动与编译交付做**二元验收（Pass / Fail）**。它不绑定特定模型或工具——更换任何新模型或新 IDE 时，均可直接用这 5 组门禁测试其真实工程可靠性。
+本清单用于对 [`01-ds-to-code.md`](../workflows/01-ds-to-code.md) 做**二元验收（Pass / Fail）**，配套的执行规则（单一事实源）见 [`skills/ds-human-ai-boundaries.md`](../skills/ds-human-ai-boundaries.md)。不绑定特定模型或工具——更换任何新模型或新 IDE 时，均可直接用这 5 组门禁测试其工程可靠性。
 
 ---
 

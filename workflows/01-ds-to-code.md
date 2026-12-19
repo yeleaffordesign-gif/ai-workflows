@@ -2,6 +2,8 @@
 
 本工作流用于将设计规范转化为**单一事实源驱动、多端可消费、脱离 AI 也能确定性运行**的代码化设计系统。
 
+> **配套资产**：AI 执行边界与铁律（单一事实源）见 [`skills/ds-human-ai-boundaries.md`](../skills/ds-human-ai-boundaries.md)；阶段二元验收门禁见 [`evaluations/ds-pipeline-gates.md`](../evaluations/ds-pipeline-gates.md)。
+
 ## 核心真源链路
 
 ```text

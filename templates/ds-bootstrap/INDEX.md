@@ -1,15 +1,7 @@
 # DS 流程 · AI 交接 Prompt 模板说明
 
 > 来源：个人「Prompt 集合」（已脱敏归档，不含任何私有链接）。
-> 本目录是设计系统（DS）从 0 起步时交给 AI 执行的 Prompt 模板集，按流水线顺序编号。
-
-## 通用约定
-
-- **token 文件只有两个**：`primitive/primitive.json`、`semantic/semantic.json`；内部按 `color/dimension/font` 分组。
-- **JSON 一律嵌套组**（`color → gray → 100`），不用扁平键——扁平会破坏别名解析和 `$type` 继承。
-- **别名** `{color.gray.100}`（花括号+点分），不用连字符；CSS 产物 `--color-gray-100` 由构建自动生成，不用管。
-- **set ↔ 文件绑死**：Figma 里 primitive 始终一个 set、semantic 始终一个 set；别按品类拆 set，一拆导出就变多文件、和"两文件"打架。
-- **三版角色分工**：①结构化抽取（会判断：去重/贴阶，但不归一）、②截图誊录（零判断，忠实转写+查别名）、③导出搬运（零判断，逐字节落位+只读自检）。
+> 本目录是设计系统（DS）冷启动阶段交给 AI 执行的 Prompt 模板集，按流水线顺序编号。完整的人机协作边界、DTCG 嵌套与断链铁律以 [`skills/ds-human-ai-boundaries.md`](../../skills/ds-human-ai-boundaries.md) 为单一事实源；使用本组模板时只需额外确认一点：**冷启动默认双文件模式**（Figma 的 `primitive` / `semantic` set 与 `tokens/primitive/primitive.json`、`tokens/semantic/semantic.json` 严格一对一，不按品类拆分 set）。
 
 ## 模板索引
 
