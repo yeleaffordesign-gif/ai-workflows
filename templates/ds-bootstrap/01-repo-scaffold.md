@@ -53,7 +53,7 @@ design-system/
   产品的任何业务组件/常量**——为将来能拎出去独立成 repo 预留。
 
 【空 JSON 骨架格式】
-token 只有两个文件：tokens/primitive/primitive.json 与 tokens/semantic/semantic.json，
+token 只有两个文件：design-system/tokens/primitive/primitive.json 与 design-system/tokens/semantic/semantic.json，
 与 Figma 的 primitive set / semantic set 一对一，别按品类拆成多文件。
 每个 token 文件给合法的 DTCG 空结构（带 $description 说明该文件放什么），
 保证是合法 JSON、能直接被后续导出覆盖，不要塞示例值。
