@@ -15,6 +15,7 @@
 | 03.2 | [03.2-place-token-studio-export.md](./03.2-place-token-studio-export.md) | json | 多次 | Token Studio 导出逐字节落位 + 只读自检 |
 | 04.0 | [04.0-style-dictionary-pipeline.md](./04.0-style-dictionary-pipeline.md) | build | 一次性 | 搭 Style Dictionary 编译管线（CSS，可选 JS/ESM） |
 | 04.1 | [04.1-antd-theme-config.md](./04.1-antd-theme-config.md) | build | 按需 | 产品侧部分组件用 antd 时，产出 theme 映射配置 |
+| 05 | [05-consumer-onboarding.md](./05-consumer-onboarding.md) | 阶段 5 · consumer | 按需 | 消费方接入的 3 种渐进式 Prompt 模板（纯 Token / 静态 HTML / React）与自检闭环 |
 
 ```mermaid
 flowchart LR
@@ -22,4 +23,5 @@ flowchart LR
   B --> C["03.x 落 JSON"]
   C --> D["04.0 编译管线"]
   D --> E["04.1 antd 主题（可选）"]
+  D --> F["05 消费方接入"]
 ```

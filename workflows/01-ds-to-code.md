@@ -69,7 +69,7 @@ flowchart TB
 | **2. 提取** | [`02.1`](../templates/ds-bootstrap/02.1-extract-primitive-from-dsl.md) / [`02.2`](../templates/ds-bootstrap/02.2-extract-primitive-from-image.md) / [`02.3`](../templates/ds-bootstrap/02.3-generate-antd-color-scale.md) | 一次性 / 按需 | 取值扫描工具：逐字提取、拆原子、去重贴阶、跑色阶脚本；`02.1` 仅做只读解析并输出核对表与待审 DTCG JSON 草稿（不写入只读的 `tokens/` 目录），经人工审计定稿后再由阶段 3 正式入库 | **握有归一权**：审查相近值是否合并、决定无归属类去处、定义 Semantic 映射 | 核对表 + 扫描覆盖说明，无私自归一与语义命名 |
 | **3. 入库** | [`03.1`](../templates/ds-bootstrap/03.1-transcribe-finalized-tables.md) / [`03.2`](../templates/ds-bootstrap/03.2-place-token-studio-export.md) | 多次 | 零判断搬运工 / 誊录员：忠实转写、逐字节落位、只读查断链 | 核对 OCR 原值与 Diff，手动修复任何断链或缺失 Primitive | 落位映射表 + Diff + 断链清单归零后提交 |
 | **4. 建管线** | [`04.0`](../templates/ds-bootstrap/04.0-style-dictionary-pipeline.md) / [`04.1`](../templates/ds-bootstrap/04.1-antd-theme-config.md) | 一次性 | 先核对最新包 API 再写编译配置；适配第三方库仅映 Seed Token | 验收证据 A/B 与 Antd 双向缺口清单，确认后 AI 退出构建环 | `npm run build:tokens` 确定性运行，双证据通过 |
-| **5. 治理** | 案例见 [`enterprise-ds-repo.md`](../cases/enterprise-ds-repo.md) | 持续 | 在消费侧按布局反模式规范（Planned）与 Onboarding 模板（Planned）生成业务界面，不漂移 | 维护组件层、执行 SemVer 变更契约与视觉预览校准 | `tsc --noEmit` 通过 + 静态预览页视觉对齐 |
+| **5. 治理** | [`05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md)<br/>案例见 [`enterprise-ds-repo.md`](../cases/enterprise-ds-repo.md) | 持续 | 在消费侧按 [`ds-layout-antipatterns.md`](../skills/ds-layout-antipatterns.md) 与 [`05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md) 接入并生成业务界面，不漂移 | 维护组件层、执行 SemVer 变更契约与视觉预览校准 | `tsc --noEmit` 通过 + 消费方 6 项自检通过 + 静态预览页视觉对齐 |
 
 ## 结构演进说明：双文件模式 vs. 三层拆分模式
 

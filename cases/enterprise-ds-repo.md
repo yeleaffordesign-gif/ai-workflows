@@ -64,6 +64,7 @@ workspace-ds/
 ```
 
 * **职责隔离**：`Primitive` 定义“取值”（什么颜色、多大字号）；`Semantic` 定义“意图”（在什么场景下使用）。业务代码**只引用 `semantic` 层**，允许品牌方独立调整 `primitive` 而不破坏消费方代码。
+* **编译引用保真**：编译时 `semantic.css` 开启 `outputReferences: true` 保留 `var()` 引用，避免调整 `primitive` 值时丢失语义链路，而 `primitive.css` 输出最终解析值。
 * **体量规模**：全套共沉淀 196 个 `--ds-*` CSS 变量。
 * **命名规范**：
   * 统一 Namespace 前缀：`ds`。
@@ -149,12 +150,12 @@ npx serve examples # 打开 examples/index.html 静态预览页，逐项对齐�
 
 ## 6. 为 AI 编码预埋的规则文档层
 
-仓库 `docs/` 目录除了服务前端研发，还明确沉淀了两份面向 AI 编码工具的约束层：
+仓库 `docs/` 目录除了服务前端研发，还明确沉淀了两份面向 AI 编码工具的约束层（本仓库已将其脱敏抽象为通用资产）：
 
-* `docs/layout-guidelines.md`：定义消费方骨架布局规范与常见 anti-pattern，用于防止 AI 生成界面时破坏侧栏/主区层级或混用硬编码间距。
-* `docs/consumer-onboarding.md`：提供消费方接入指南与现成的 AI Prompt 模板，确保 Coding Agent 从第一轮起就按指定消费模式正确调用 `--ds-*` 变量与骨架组件。
+* `docs/layout-guidelines.md`：定义消费方骨架布局规范与常见 anti-pattern，用于防止 AI 生成界面时破坏侧栏/主区层级或混用硬编码间距 → 通用抽象版见 [`skills/ds-layout-antipatterns.md`](../skills/ds-layout-antipatterns.md)。
+* `docs/consumer-onboarding.md`：提供消费方接入指南与现成的 AI Prompt 模板，确保 Coding Agent 从第一轮起就按指定消费模式正确调用 `--ds-*` 变量与骨架组件 → 通用抽象版见 [`templates/ds-bootstrap/05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md)。
 
 ## 7. 过程记录与复盘（TODO）
 
 * [ ] 补充：冷启动阶段在多端消费适配上踩过的真实坑与取舍。
-* [ ] 补充：从 `layout-guidelines.md` 与 `consumer-onboarding.md` 抽象出的通用反模式与接入模板链接。
+* [x] 补充：从 `layout-guidelines.md` 与 `consumer-onboarding.md` 抽象出的通用反模式与接入模板链接（见 [`skills/ds-layout-antipatterns.md`](../skills/ds-layout-antipatterns.md) 与 [`templates/ds-bootstrap/05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md)）。
