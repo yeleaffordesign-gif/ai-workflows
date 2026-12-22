@@ -154,8 +154,3 @@ npx serve examples # 打开 examples/index.html 静态预览页，逐项对齐�
 
 * `docs/layout-guidelines.md`：定义消费方骨架布局规范与常见 anti-pattern，用于防止 AI 生成界面时破坏侧栏/主区层级或混用硬编码间距 → 通用抽象版见 [`skills/ds-layout-antipatterns.md`](../skills/ds-layout-antipatterns.md)。
 * `docs/consumer-onboarding.md`：提供消费方接入指南与现成的 AI Prompt 模板，确保 Coding Agent 从第一轮起就按指定消费模式正确调用 `--ds-*` 变量与骨架组件 → 通用抽象版见 [`templates/ds-bootstrap/05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md)。
-
-## 7. 过程记录与复盘（TODO）
-
-* [ ] 补充：冷启动阶段在多端消费适配上踩过的真实坑与取舍。
-* [x] 补充：从 `layout-guidelines.md` 与 `consumer-onboarding.md` 抽象出的通用反模式与接入模板链接（见 [`skills/ds-layout-antipatterns.md`](../skills/ds-layout-antipatterns.md) 与 [`templates/ds-bootstrap/05-consumer-onboarding.md`](../templates/ds-bootstrap/05-consumer-onboarding.md)）。

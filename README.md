@@ -15,13 +15,13 @@ AI 工具与模型迭代极快，具体软件的按钮操作和“绕弯子提�
 
 ## 仓库目录
 
-| 目录 | 定位 | 当前已收录（v0.2 · DS + Vibe Coding） | 规划补充 |
-| :--- | :--- | :--- | :--- |
-| `workflows/` | 端到端协作链路与人机分工 | [`01-ds-to-code.md`](./workflows/01-ds-to-code.md)<br/>[`02-vibe-coding-mvp.md`](./workflows/02-vibe-coding-mvp.md) | — |
-| `skills/` | 可直接喂给 AI 的通用规则与约束 | [`ds-human-ai-boundaries.md`](./skills/ds-human-ai-boundaries.md)<br/>[`ds-layout-antipatterns.md`](./skills/ds-layout-antipatterns.md)<br/>[`vibe-coding-rules.md`](./skills/vibe-coding-rules.md) | — |
-| `templates/` | 标准化的阶段交接 Prompt 模板 | [`ds-bootstrap/`](./templates/ds-bootstrap/INDEX.md)（8 份冷启动模板 + 1 份消费方接入模板 [`05-consumer-onboarding.md`](./templates/ds-bootstrap/05-consumer-onboarding.md) + `INDEX.md` 索引说明） | — |
-| `cases/` | 脱敏后的生产架构与实战复盘 | [`enterprise-ds-repo.md`](./cases/enterprise-ds-repo.md)<br/>[`cherrys-life.md`](./cases/cherrys-life.md) | — |
-| `evaluations/` | 二元验收门禁与质量基准清单 | [`ds-pipeline-gates.md`](./evaluations/ds-pipeline-gates.md)<br/>[`vibe-coding-gates.md`](./evaluations/vibe-coding-gates.md) | — |
+| 目录 | 定位 | 当前已收录（v0.2 · DS + Vibe Coding） |
+| :--- | :--- | :--- |
+| `workflows/` | 端到端协作链路与人机分工 | [`01-ds-to-code.md`](./workflows/01-ds-to-code.md)<br/>[`02-vibe-coding-mvp.md`](./workflows/02-vibe-coding-mvp.md) |
+| `skills/` | 可直接喂给 AI 的通用规则与约束 | [`ds-human-ai-boundaries.md`](./skills/ds-human-ai-boundaries.md)<br/>[`ds-layout-antipatterns.md`](./skills/ds-layout-antipatterns.md)<br/>[`vibe-coding-rules.md`](./skills/vibe-coding-rules.md) |
+| `templates/` | 标准化的阶段交接 Prompt 模板 | [`ds-bootstrap/`](./templates/ds-bootstrap/INDEX.md)（8 份冷启动模板 + 1 份消费方接入模板 [`05-consumer-onboarding.md`](./templates/ds-bootstrap/05-consumer-onboarding.md) + `INDEX.md` 索引说明） |
+| `cases/` | 脱敏后的生产架构与实战复盘 | [`enterprise-ds-repo.md`](./cases/enterprise-ds-repo.md)<br/>[`cherrys-life.md`](./cases/cherrys-life.md) |
+| `evaluations/` | 二元验收门禁与质量基准清单 | [`ds-pipeline-gates.md`](./evaluations/ds-pipeline-gates.md)<br/>[`vibe-coding-gates.md`](./evaluations/vibe-coding-gates.md) |
 
 ## 使用方式
 
